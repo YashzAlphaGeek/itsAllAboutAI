@@ -1,0 +1,5 @@
+mcp==1.26.0
+requests==2.31.0
+httpx-sse==0.4.3
+python-multipart==0.0.22
+sse-starlette==3.2.0
