@@ -1,142 +1,153 @@
 # Building a Small Language Model from Scratch
 
-## 1. Project Overview
+## Project Overview
 
 This project explores how Large Language Models (LLMs) work internally by building a small GPT-style language model from scratch using Python and PyTorch.
 
-Rather than downloading and running an existing pretrained model, we will implement the fundamental components of a language model, train it using our own dataset and evaluate its performance.
+We will implement the fundamental components ourselves, train a model using our own dataset, and evaluate its performance.
 
 **Core principle: Understand the technology by building it.**
 
-## 2. Project Objectives
+Our learning approach is incremental: understand neural-network foundations first, then connect them to text processing, tokenization, next-token prediction, and Transformer architecture.
 
-- Understand the foundations of language models.
+## Project Objectives
+
+- Understand neural networks and language-model foundations.
 - Implement a tokenizer and text-processing pipeline.
 - Build a decoder-only Transformer architecture.
-- Train a model with randomly initialized weights.
-- Understand attention mechanisms and next-token prediction.
+- Train a model from randomly initialized weights.
+- Understand attention and next-token prediction.
 - Implement text generation and inference.
-- Measure training time, loss, memory consumption and computational cost.
-- Document experiments, results and improvements.
+- Measure training time, loss, memory use, and computational cost.
+- Document experiments, results, and improvements.
 
-## 3. Project Structure
+## Intended Project Structure
 
 ```text
 01-LLM-From-Scratch/
-│
 ├── data/                 # Training and validation datasets
 ├── tokenizer/            # Tokenizer implementation
-├── model/                # Transformer and GPT architecture
+├── model/                # Neural network, Transformer and GPT architecture
 ├── training/             # Training loops and optimization
 ├── inference/            # Text generation and inference
-├── experiments/          # Experiment configurations and results
+├── experiments/          # Experiment scripts and results
 ├── checkpoints/          # Saved model checkpoints
 ├── tests/                # Unit and integration tests
-├── documentation/        # Technical notes and learning material
-│
+├── docs/                 # Learning notes and technical documentation
 ├── .venv/                # Python virtual environment (not committed)
 ├── .gitignore
 └── README.md
 ```
 
-## 4. Planned Model Architecture
+The structure will evolve as implementation progresses. Keep the virtual environment, checkpoints, and private or large datasets out of Git. Commit small public example datasets deliberately.
 
-We will progressively implement a decoder-only GPT-style Transformer.
+## Current Project Status
 
-```text
-                 Raw Text
-                    |
-                    v
-                 Tokenizer
-                    |
-                    v
-                 Token IDs
-                    |
-                    v
-              Token Embeddings
-                    |
-                    v
-            Positional Embeddings
-                    |
-                    v
-              Transformer Blocks
-                    |
-          +---------+---------+
-          |                   |
-          v                   v
-    Masked Self-          Feed-Forward
-     Attention              Network
-          |                   |
-          +---------+---------+
-                    |
-          Residual Connections
-                    |
-                    v
-             Layer Normalization
-                    |
-                    v
-             Linear Output Layer
-                    |
-                    v
-                  Logits
-                    |
-                    v
-           Next-Token Prediction
-                    |
-                    v
-               Generated Text
-```
+**Current phase: Neural Network Foundations — in progress**
 
-## 5. Implementation Roadmap
+We have moved beyond environment setup and are learning the mathematics and mechanics required for language-model implementation.
+
+### Completed experiments
+
+| Experiment | Topic | Status |
+|---|---|---|
+| 03 | First neural network: learning `y = 2x + 1` | Complete |
+| 03 variant | Learning `y = 3x` | Complete |
+| 04 | Backpropagation fundamentals | Complete |
+| 05 | Manual gradient calculations | Complete |
+| 06 | PyTorch Autograd and gradient verification | Complete |
+| 07 | Multiple inputs and one neuron | Complete |
+| 08 | XOR using a hidden layer | Complete |
+| 09 | Understanding hidden-layer activations | Complete |
+| 10 | Understanding matrix dimensions | Complete |
+| 11 | Manually tracing forward propagation | Complete |
+
+See [Learning Roadmap and Progress](docs/Learning%20Roadmap%20and%20Progress.md) for the detailed learning journey and upcoming milestones.
+
+### Environment status
+
+- [x] Create project workspace.
+- [x] Create Python virtual environment.
+- [x] Verify Python and pip.
+- [x] Run PyTorch-based CPU experiments.
+- [ ] Verify installed PyTorch version and CUDA availability.
+- [ ] Configure CUDA-enabled PyTorch if supported and useful.
+- [ ] Verify GPU computation.
+
+**GPU note:** A GPU is not required for the current learning experiments or for building the first small model. CPU development is sufficient to understand the concepts. GPU acceleration can be configured when it becomes useful for training performance.
+
+## Learning and Implementation Roadmap
 
 ### Phase 1 — Foundations and Environment
 
 - [x] Create project workspace.
 - [x] Create Python virtual environment.
 - [x] Verify Python and pip.
-- [x] Detect NVIDIA GPU and available VRAM.
-- [ ] Install PyTorch with CUDA support.
-- [ ] Verify GPU computation.
-- [ ] Understand tensors and basic neural network operations.
+- [x] Run initial PyTorch experiments on CPU.
+- [x] Learn basic tensor operations through experiments.
+- [ ] Verify PyTorch installation and CUDA availability.
+- [ ] Verify GPU computation where supported.
 
 ### Phase 2 — Dataset and Tokenization
 
-- [ ] Understand text datasets.
+- [ ] Understand text datasets and corpus preparation.
 - [ ] Prepare a small training corpus.
-- [ ] Understand tokenization strategies.
-- [ ] Implement tokenization.
+- [ ] Understand character-level and subword tokenization.
+- [ ] Implement a simple tokenizer.
 - [ ] Convert text into token IDs.
 - [ ] Prepare training and validation sequences.
+- [ ] Understand context windows and input-target pairs.
 
 ### Phase 3 — Neural Network Foundations
 
-- [ ] Understand embeddings.
-- [ ] Understand logits and probabilities.
-- [ ] Learn forward propagation.
-- [ ] Understand loss functions.
-- [ ] Understand backpropagation.
-- [ ] Implement a simple next-token prediction model.
+**Status: In progress**
+
+Completed:
+
+- [x] Understand a neuron, weights, and biases.
+- [x] Understand forward propagation.
+- [x] Understand prediction error and loss.
+- [x] Understand gradients and gradient descent.
+- [x] Implement backpropagation for a simple neuron.
+- [x] Calculate gradients manually.
+- [x] Compare manual gradients with PyTorch Autograd.
+- [x] Extend from one input to multiple inputs.
+- [x] Understand multiple neurons and hidden layers.
+- [x] Explore nonlinear activation functions through XOR.
+- [x] Understand matrix dimensions and tensor shapes.
+- [x] Trace a complete forward pass manually.
+
+Remaining:
+
+- [ ] Understand backpropagation through multiple layers and the chain rule.
+- [ ] Compare sigmoid, tanh, and ReLU.
+- [ ] Understand embeddings as learned vector representations.
+- [ ] Understand logits, softmax, and probabilities.
+- [ ] Understand cross-entropy loss for next-token prediction.
+- [ ] Build a simple next-token prediction model.
 
 ### Phase 4 — Transformer Architecture
 
 - [ ] Implement token embeddings.
-- [ ] Implement positional embeddings.
-- [ ] Implement masked self-attention.
+- [ ] Implement positional embeddings or positional encoding.
+- [ ] Understand and implement causal masking.
+- [ ] Implement scaled dot-product self-attention.
 - [ ] Implement multi-head attention.
 - [ ] Implement feed-forward layers.
 - [ ] Add residual connections.
 - [ ] Implement layer normalization.
-- [ ] Assemble the GPT model.
+- [ ] Assemble a decoder-only Transformer block.
+- [ ] Assemble the GPT-style model.
 
 ### Phase 5 — Model Training
 
 - [ ] Implement the training pipeline.
-- [ ] Implement next-token prediction.
+- [ ] Create next-token input-target batches.
 - [ ] Configure the optimizer.
 - [ ] Implement cross-entropy loss.
 - [ ] Train from randomly initialized weights.
 - [ ] Track training and validation loss.
-- [ ] Save model checkpoints.
+- [ ] Save and reload model checkpoints.
 
 ### Phase 6 — Inference and Text Generation
 
@@ -151,52 +162,87 @@ We will progressively implement a decoder-only GPT-style Transformer.
 
 - [ ] Measure total training time.
 - [ ] Measure tokens processed per second.
-- [ ] Measure GPU memory consumption.
+- [ ] Measure CPU/GPU memory consumption.
 - [ ] Record model parameter count.
 - [ ] Measure training and validation loss.
+- [ ] Measure checkpoint size.
 - [ ] Estimate electricity consumption and training cost.
 - [ ] Document limitations and possible improvements.
 
-## 6. Evaluation Metrics
+## Planned GPT-Style Model Architecture
+
+The target architecture is a decoder-only GPT-style Transformer.
+
+```mermaid
+flowchart TD
+    A["Raw Text"] --> B["Tokenizer"]
+    B --> C["Token IDs"]
+    C --> D["Token Embeddings"]
+    D --> E["Add Positional Information"]
+    E --> F["Transformer Blocks"]
+    F --> G["Final Normalization"]
+    G --> H["Linear Output Projection"]
+    H --> I["Logits"]
+    I --> J["Next-Token Probabilities"]
+    J --> K["Select Next Token"]
+    K --> L["Generated Text"]
+    K -. "Feed selected token into next generation step" .-> C
+```
+
+A Transformer block will be developed from these components:
+
+```mermaid
+flowchart TD
+    A["Input Representations"] --> B["Causal Self-Attention"]
+    B --> C["Residual Connection"]
+    C --> D["Normalization"]
+    D --> E["Feed-Forward Network"]
+    E --> F["Residual Connection"]
+    F --> G["Normalization"]
+    G --> H["Output Representations"]
+```
+
+These diagrams show the intended architecture, not components that have already been implemented.
+
+## Evaluation Metrics
 
 | Metric | Purpose |
 |---|---|
-| Training Loss | Measure learning progress |
-| Validation Loss | Measure generalization |
+| Training Loss | Measure learning progress on training data |
+| Validation Loss | Measure generalization to held-out data |
 | Parameter Count | Understand model size |
 | Training Time | Measure computational effort |
 | Tokens per Second | Measure training throughput |
-| GPU Memory | Measure VRAM requirements |
+| CPU/GPU Memory | Measure resource requirements |
 | Checkpoint Size | Measure storage requirements |
 | Generation Quality | Evaluate generated text |
 | Training Cost | Estimate computational expense |
 
-## 7. Technology Stack
+## Technology Stack
 
 - **Python:** Primary programming language.
 - **PyTorch:** Neural network implementation and training.
-- **CUDA:** GPU acceleration.
+- **CUDA:** GPU acceleration when supported and needed.
 - **NumPy:** Numerical operations where useful.
 - **Matplotlib:** Training and evaluation visualizations.
 - **Git:** Version control.
 
-Additional libraries will be introduced when required.
+Additional libraries will be introduced only when required.
 
-## 8. Development Principles
+## Development Principles
 
 1. Build every major component incrementally.
 2. Understand the mathematics behind the implementation.
 3. Start with randomly initialized model weights.
 4. Avoid pretrained model weights in the initial experiment.
 5. Keep experiments reproducible using fixed random seeds.
-6. Record configurations, metrics and results.
-7. Measure actual hardware utilization.
-8. Keep datasets, checkpoints and virtual environments out of Git.
+6. Record configurations, metrics, and results.
+7. Measure actual hardware utilization rather than assuming acceleration.
+8. Keep datasets, checkpoints, and virtual environments out of Git unless deliberately publishing a suitable example.
 9. Document important architectural decisions.
+10. Prefer small experiments that isolate one new concept at a time.
 
-## 9. Expected Outcomes
-
-By completing this project, we aim to achieve:
+## Expected Outcomes
 
 - A working GPT-style language model implemented using PyTorch.
 - An independently implemented tokenizer and training pipeline.
@@ -206,18 +252,18 @@ By completing this project, we aim to achieve:
 - Measured training performance and computational cost.
 - A practical understanding of how modern language models work internally.
 
-## 10. Scope and Limitations
+## Scope and Limitations
 
-This is an educational small language model project, not an attempt to reproduce the capabilities of commercial-scale LLMs.
+This is an educational small language-model project, not an attempt to reproduce the capabilities of commercial-scale LLMs.
 
 The initial objective is to understand and demonstrate the underlying technology, from raw text processing to Transformer training and text generation.
 
-The model's capabilities will depend on its architecture, dataset, parameter count and available computational resources.
+The model's capabilities will depend on its architecture, dataset, parameter count, training duration, and available computational resources.
 
 ---
 
-**Project status:** Environment setup in progress.
+**Project status:** Neural network foundations in progress.
 
-**Next milestone:** Install PyTorch and verify GPU computation.
+**Current milestone:** Understand backpropagation through multiple layers, then embeddings, logits, and next-token prediction.
 
-**Long-term goal:** Build, train, understand and evaluate a language model entirely from scratch.
+**Long-term goal:** Build, train, understand, and evaluate a small GPT-style language model entirely from scratch.
