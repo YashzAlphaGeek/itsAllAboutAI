@@ -139,3 +139,45 @@ Importance: Enables AI to tackle completely new tasks using what it has learned 
 Example: Teaching a computer to recognize zebras by showing it only a few pictures.
 
 Importance: Allows AI to quickly learn new things from very little data.
+
+## Repository Structure
+
+Each top-level folder is a self-contained experiment or mini-project. Loose `.md` files at the root are standalone reference notes.
+
+```text
+itsAllAboutAI/
+├── build-llm-from-scratch/         # Build a small GPT-style LLM from scratch (PyTorch)
+├── car-activity-transformer/       # Car activity recognition from telemetry using a Transformer
+├── german-text-normalizer/         # Rule-based vs AI-based German text normalization
+├── image-captioning/               # Image captioning: CNN+LSTM (Keras) and BLIP
+├── MCP/                            # Model Context Protocol examples (reverse-string, reference)
+├── paperflight/                    # 2D paper-flight RL game trained with PPO
+├── paperflight_trail/              # Trail / draft variant of the paperflight project
+├── server/                         # Trained PPO checkpoint for paperflight
+├── spaCyExperiments/               # Opinion / sentiment analysis with TextBlob and transformers
+├── tiny_llm_web/                   # Flask web UI around distilgpt2
+├── tokenization/                   # Tokenization notebooks (L2, L6)
+├── vampire-game/                   # Local AI text adventure powered by Ollama + LLaMA 3
+│
+├── LLM Pipeline & Techniques.md    # Notes on the LLM training pipeline and techniques
+├── Logistic_Regression_Cat_Classification.md  # Logistic regression and 2-layer NN notes
+├── Unified Overview - Transformer.md          # Transformer / BERT / GPT overview
+└── README.md                       # This file
+```
+
+### Sub-project index
+
+| Folder | What it is |
+|---|---|
+| [build-llm-from-scratch](build-llm-from-scratch/README.md) | GPT-style language model built from scratch in PyTorch |
+| [car-activity-transformer](car-activity-transformer/README.md) | Transformer classifying car activity from speed, RPM, throttle, brake, etc. |
+| [german-text-normalizer](german-text-normalizer/README.md) | Beginner-friendly German text normalization (e.g. `ich bin muede` → `Ich bin müde`) |
+| [image-captioning](image-captioning/README.md) | Two approaches: CNN+LSTM for learning, BLIP for practical captions |
+| MCP | Minimal Model Context Protocol server examples |
+| [paperflight](paperflight/README.md) | PPO agent that throws a paper ball into a moving bin |
+| paperflight_trail | Earlier / experimental version of paperflight |
+| server | Stores the trained PPO checkpoint (`ppo_paperflight.zip`) |
+| spaCyExperiments | Opinion maps built with TextBlob and transformer sentiment |
+| [tiny_llm_web](tiny_llm_web/README.md) | Flask web app wrapping `distilgpt2` |
+| tokenization | Jupyter notebooks exploring tokenization |
+| [vampire-game](vampire-game/README.md) | *Shadows of Shadow Falls* — local AI-driven text adventure |

@@ -272,9 +272,11 @@ Classification: 1
 | 09 | Hidden-layer activations | Complete |
 | 10 | Matrix dimensions | Complete |
 | 11 | Manual forward-propagation trace | Complete |
-| 12 | Backpropagation through multiple layers | Next |
+| 12 | Backpropagation through multiple layers | Complete |
+| 13 | Activation functions: sigmoid, tanh, ReLU | Complete |
+| 14 | Embeddings | Next |
 
-Experiment numbers should remain consistent with the scripts and notes in the repository. If numbering changes, update this table and the README together.
+Experiment scripts live under [`experiments/`](../experiments/). Experiment numbers should remain consistent with the scripts and notes in the repository. If numbering changes, update this table and the README together.
 
 ## 4. Where We Are in the Original Project Plan
 
@@ -286,10 +288,10 @@ The original project phases remain valid. The learning experiments have helped u
 - [x] Create Python virtual environment.
 - [x] Verify Python and pip.
 - [x] Run initial PyTorch experiments on CPU.
-- [ ] Verify installed PyTorch version and CUDA availability.
-- [ ] Verify GPU computation where supported.
+- [x] Verify installed PyTorch version and CUDA availability.
+- [x] Verify GPU computation where supported.
 
-A GPU is not required for the current learning experiments. We can continue on CPU and configure CUDA when it becomes useful.
+Experiments 01 and 02 both probe `torch.cuda.is_available()` and, when a GPU is present, run tensor operations on CUDA. A GPU is still not required for the current learning experiments — CPU remains sufficient for understanding the concepts.
 
 ### Phase 2 — Dataset and Tokenization
 
@@ -320,11 +322,11 @@ Completed:
 - [x] Nonlinear activation functions through XOR.
 - [x] Matrix dimensions.
 - [x] Manual forward-propagation trace.
+- [x] Backpropagation through multiple layers and the chain rule.
+- [x] Compare sigmoid, tanh, and ReLU.
 
 Remaining:
 
-- [ ] Backpropagation through multiple layers and the chain rule.
-- [ ] Compare sigmoid, tanh, and ReLU.
 - [ ] Understand embeddings.
 - [ ] Understand logits, softmax, and probabilities.
 - [ ] Understand cross-entropy loss.
@@ -332,30 +334,19 @@ Remaining:
 
 ## 5. Revised Next Steps
 
-### Experiment 12 — Backpropagation through multiple layers
-
-**Goal:** Understand how gradients travel backwards from the output layer through the hidden layer.
-
-We will use the XOR network we already understand and investigate:
-
-1. How prediction error contributes to the loss.
-2. How the output layer calculates its gradients.
-3. How the chain rule passes gradients into the hidden layer.
-4. How hidden-layer weights and biases are updated.
-
-Start with one training example and build up gradually.
-
-### Experiment 13 — Activation functions
-
-Understand and compare sigmoid, tanh, and ReLU. Study their output ranges, derivatives, and practical roles in neural networks.
+Experiments 12 (multi-layer backpropagation) and 13 (sigmoid vs tanh vs ReLU) are now complete. The next experiments move us from generic neural-network mechanics toward language-model primitives.
 
 ### Experiment 14 — Embeddings
 
 Understand how discrete items such as words or tokens can be represented as learned numerical vectors. This is a key bridge between ordinary neural networks and language models.
 
-### Experiment 15 — Logits, probabilities, and next-token prediction
+### Experiment 15 — Logits, softmax, and probabilities
 
-Understand how a model produces scores for possible next tokens, converts scores into probabilities, and learns to predict the next token.
+Understand how a model produces scores for possible next tokens and converts those scores into a probability distribution.
+
+### Experiment 16 — Cross-entropy loss and next-token prediction
+
+Train a tiny model to pick the next token from a small vocabulary using cross-entropy loss over logits.
 
 After these experiments, we can begin the text dataset and tokenization implementation in Phase 2.
 
@@ -410,11 +401,11 @@ flowchart TD
 
 ## 9. Current Position and Next Milestone
 
-**Current position:** We have completed the forward-propagation trace for a small neural network with two inputs, four hidden neurons, and one output neuron.
+**Current position:** We have traced forward propagation through a 2-layer network, implemented multi-layer backpropagation with PyTorch Autograd, and compared sigmoid, tanh, and ReLU on the same inputs (both outputs and gradients).
 
-**Next milestone:** Experiment 12 — Understand backpropagation through multiple layers.
+**Next milestone:** Experiment 14 — Embeddings as learned vector representations.
 
-**After that:** Activation functions, embeddings, logits, probabilities, and next-token prediction.
+**After that:** Logits, softmax, cross-entropy loss, and a first next-token prediction model.
 
 **Long-term goal:** Build, train, understand, and evaluate a small GPT-style language model from scratch using Python and PyTorch.
 

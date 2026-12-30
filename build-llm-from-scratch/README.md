@@ -30,7 +30,7 @@ Our learning approach is incremental: understand neural-network foundations firs
 ├── model/                # Neural network, Transformer and GPT architecture
 ├── training/             # Training loops and optimization
 ├── inference/            # Text generation and inference
-├── experiments/          # Experiment scripts and results
+├── experiments/          # Numbered experiment scripts (01_tensor_basics.py ... 13_activation_functions.py)
 ├── checkpoints/          # Saved model checkpoints
 ├── tests/                # Unit and integration tests
 ├── docs/                 # Learning notes and technical documentation
@@ -49,8 +49,12 @@ We have moved beyond environment setup and are learning the mathematics and mech
 
 ### Completed experiments
 
+All experiment scripts live under [`experiments/`](experiments/).
+
 | Experiment | Topic | Status |
 |---|---|---|
+| 01 | Tensor basics | Complete |
+| 02 | Tensor operations | Complete |
 | 03 | First neural network: learning `y = 2x + 1` | Complete |
 | 03 variant | Learning `y = 3x` | Complete |
 | 04 | Backpropagation fundamentals | Complete |
@@ -61,6 +65,8 @@ We have moved beyond environment setup and are learning the mathematics and mech
 | 09 | Understanding hidden-layer activations | Complete |
 | 10 | Understanding matrix dimensions | Complete |
 | 11 | Manually tracing forward propagation | Complete |
+| 12 | Backpropagation through multiple layers | Complete |
+| 13 | Activation functions: sigmoid, tanh, ReLU | Complete |
 
 See [Learning Roadmap and Progress](docs/Learning%20Roadmap%20and%20Progress.md) for the detailed learning journey and upcoming milestones.
 
@@ -70,9 +76,9 @@ See [Learning Roadmap and Progress](docs/Learning%20Roadmap%20and%20Progress.md)
 - [x] Create Python virtual environment.
 - [x] Verify Python and pip.
 - [x] Run PyTorch-based CPU experiments.
-- [ ] Verify installed PyTorch version and CUDA availability.
-- [ ] Configure CUDA-enabled PyTorch if supported and useful.
-- [ ] Verify GPU computation.
+- [x] Verify installed PyTorch version and CUDA availability.
+- [x] Configure CUDA-enabled PyTorch if supported and useful.
+- [x] Verify GPU computation.
 
 **GPU note:** A GPU is not required for the current learning experiments or for building the first small model. CPU development is sufficient to understand the concepts. GPU acceleration can be configured when it becomes useful for training performance.
 
@@ -85,8 +91,8 @@ See [Learning Roadmap and Progress](docs/Learning%20Roadmap%20and%20Progress.md)
 - [x] Verify Python and pip.
 - [x] Run initial PyTorch experiments on CPU.
 - [x] Learn basic tensor operations through experiments.
-- [ ] Verify PyTorch installation and CUDA availability.
-- [ ] Verify GPU computation where supported.
+- [x] Verify PyTorch installation and CUDA availability.
+- [x] Verify GPU computation where supported.
 
 ### Phase 2 — Dataset and Tokenization
 
@@ -116,11 +122,11 @@ Completed:
 - [x] Explore nonlinear activation functions through XOR.
 - [x] Understand matrix dimensions and tensor shapes.
 - [x] Trace a complete forward pass manually.
+- [x] Understand backpropagation through multiple layers and the chain rule.
+- [x] Compare sigmoid, tanh, and ReLU.
 
 Remaining:
 
-- [ ] Understand backpropagation through multiple layers and the chain rule.
-- [ ] Compare sigmoid, tanh, and ReLU.
 - [ ] Understand embeddings as learned vector representations.
 - [ ] Understand logits, softmax, and probabilities.
 - [ ] Understand cross-entropy loss for next-token prediction.
@@ -264,6 +270,6 @@ The model's capabilities will depend on its architecture, dataset, parameter cou
 
 **Project status:** Neural network foundations in progress.
 
-**Current milestone:** Understand backpropagation through multiple layers, then embeddings, logits, and next-token prediction.
+**Current milestone:** Embeddings, logits, softmax, cross-entropy loss, and a first next-token prediction model.
 
 **Long-term goal:** Build, train, understand, and evaluate a small GPT-style language model entirely from scratch.
